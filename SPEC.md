@@ -23,7 +23,7 @@ Unlike pure leaderboard optimization, **the approach matters**:
 ## Solution
 
 **Bench** is a project-agnostic, single-machine local daemon, CLI, and web UI
-(sister to `desk`) that turns any iterative agentic search into one spatial,
+that turns any iterative agentic search into one spatial,
 inspectable, deterministically steerable surface.
 
 - **One daemon** on `http://<machine>:7778` (or Tailscale hostname), managed via

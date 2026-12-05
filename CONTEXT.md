@@ -7,8 +7,7 @@ them in code, tests, commits, and tickets; do not introduce synonyms.
 
 **Bench** — the local daemon, immutable store (`~/.bench`), CLI, and web surface
 that tracks and steers agentic optimization loops across any project on this
-machine. Sister tool to Desk: Desk is where you look at figures; Bench is where
-the search runs.
+machine.
 
 **Slab** — one optimization campaign, seen from above as a bounded spatial
 surface over a floor. A user may keep many slabs (one per project or campaign)

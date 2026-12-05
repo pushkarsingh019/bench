@@ -13,8 +13,7 @@ chat and hope: you **Cut** a branch, **Pin** parents to build on, or pin a
 step against it, deterministically.
 
 It runs on the machine your agent runs on, macOS or Linux, on port `7778`. You
-browse it there, or from another machine over Tailscale. It is the sister tool
-of [Desk](https://github.com/pushkarsingh019/desk).
+browse it there, or from another machine over Tailscale.
 
 ## Install
 
