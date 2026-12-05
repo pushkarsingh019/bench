@@ -1,0 +1,242 @@
+/* Skins: Vercel / Geist minimal monochrome system with day & night modes.
+   Every colour, surface, hairline, shadow, and typeface token lives here.
+
+   Colour discipline:
+   - Routine lanes, gridlines, and chrome stay strictly neutral monochrome.
+   - Saturated colour is reserved exclusively for semantic signals:
+       Frontier / Spine (--frontier*), violations / guard fails (--violation*),
+       holdout overturn (--holdout*), Cut (--cut*), and Pin / steering (--pin*). */
+
+:root,
+:root[data-skin="day"] {
+  /* Canvas & surfaces */
+  --floor: #fafafa;
+  --floor-dot: rgba(0, 0, 0, 0.08);
+  --paper: #ffffff;
+  --paper-edge: #e5e5e5;
+  --paper-grid: rgba(0, 0, 0, 0.028);
+  --plate-shadow:
+    0 0 0 1px rgba(0, 0, 0, 0.05),
+    0 4px 16px rgba(0, 0, 0, 0.04),
+    0 16px 40px rgba(0, 0, 0, 0.05);
+  --surface-subtle: #fafafa;
+  --rule: #eaeaea;
+  --rule-soft: #f2f2f2;
+  --tier-band: #fafafa;
+
+  /* Ink */
+  --ink: #171717;
+  --ink-soft: #666666;
+  --ink-faint: #8f8f8f;
+  --ink-ghost: #d4d4d8;
+
+  /* Floating HUD & popovers */
+  --hud-bg: rgba(255, 255, 255, 0.92);
+  --hud-border: rgba(0, 0, 0, 0.09);
+  --hud-shadow:
+    0 0 0 1px rgba(0, 0, 0, 0.04),
+    0 8px 24px rgba(0, 0, 0, 0.08);
+  --hud-btn-bg: #f4f4f5;
+  --hud-btn-hover: #e4e4e7;
+  --hud-btn-active: #171717;
+  --hud-btn-active-ink: #ffffff;
+
+  /* Lanes & waves (neutral) */
+  --lane-card: #ffffff;
+  --lane-border: #e5e5e5;
+  --lane-body-hover: rgba(0, 0, 0, 0.035);
+  --band: #a1a1aa;
+  --band-hot: #171717;
+  --tick: #171717;
+  --whisker: #a1a1aa;
+  --unscored: #a1a1aa;
+  --spread: rgba(0, 0, 0, 0.06);
+  --range: #a1a1aa;
+  --grid-line: rgba(0, 0, 0, 0.06);
+  --grid-zero: rgba(0, 0, 0, 0.22);
+  --axis-ink: #a1a1aa;
+  --skyline: #e4e4e7;
+  --skyline-logged: #d4d4d8;
+  --pip-pass: #a1a1aa;
+  --pip-missing: #d4d4d8;
+  --select: #171717;
+
+  /* Budget wall */
+  --budget-wall: #52525b;
+  --over-budget: rgba(245, 158, 11, 0.08);
+  --over-ink: #b45309;
+  --eval-marker: #d4d4d8;
+
+  /* Semantic accents */
+  --frontier: #059669;
+  --frontier-soft: rgba(16, 185, 129, 0.09);
+  --violation: #e5484d;
+  --violation-soft: rgba(229, 72, 77, 0.09);
+  --holdout: #d97706;
+  --cut: #db2777;
+  --cut-soft: rgba(219, 39, 119, 0.09);
+  --pin: #0070f3;
+  --pin-soft: rgba(0, 112, 243, 0.09);
+  --steer: #0070f3;
+
+  /* Agent-authored text */
+  --agent-voice: #52525b;
+  --agent-voice-soft: #f4f4f5;
+  --agent-rule: #d4d4d8;
+  --agent-label: #71717a;
+  --chapter-ink: #3f3f46;
+  --chapter-fresh: rgba(0, 112, 243, 0.10);
+
+  /* Structure, diffs, seams */
+  --seam: #a1a1aa;
+  --seam-ink: #71717a;
+  --fresh: rgba(16, 185, 129, 0.14);
+  --arc: #71717a;
+  --diff-add: #ecfdf5;
+  --diff-del: #fef2f2;
+  --diff-hunk: #f4f4f5;
+
+  /* Pair attribution */
+  --pair-win: #059669;
+  --pair-tie: #d4d4d8;
+  --pair-loss: #e5484d;
+  --pair-card: #ffffff;
+  --pair-shadow:
+    0 0 0 1px rgba(0, 0, 0, 0.06),
+    0 12px 32px rgba(0, 0, 0, 0.10);
+
+  /* 2D Lens */
+  --lens-plot: #ffffff;
+  --lens-grid: rgba(0, 0, 0, 0.06);
+  --lens-grid-zero: rgba(0, 0, 0, 0.22);
+  --lens-point: rgba(23, 23, 23, 0.55);
+  --lens-point-edge: rgba(23, 23, 23, 0.80);
+  --lens-faint: #a1a1aa;
+  --lens-trace: #059669;
+  --lens-trace-soft: rgba(16, 185, 129, 0.10);
+
+  /* As-of scrub */
+  --asof-band: #171717;
+  --asof-band-ink: #ffffff;
+  --asof-band-faint: #a1a1aa;
+  --asof-after-opacity: 0.20;
+  --strata-ink: #059669;
+
+  --font-data: "Geist Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --font-ui: "Geist", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  --font-agent: "Geist", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+}
+
+:root[data-skin="night"] {
+  /* Canvas & surfaces */
+  --floor: #000000;
+  --floor-dot: rgba(255, 255, 255, 0.10);
+  --paper: #0a0a0a;
+  --paper-edge: #262626;
+  --paper-grid: rgba(255, 255, 255, 0.035);
+  --plate-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.08),
+    0 8px 28px rgba(0, 0, 0, 0.65);
+  --surface-subtle: #111111;
+  --rule: #1f1f1f;
+  --rule-soft: #171717;
+  --tier-band: #0f0f0f;
+
+  /* Ink */
+  --ink: #ededed;
+  --ink-soft: #a1a1aa;
+  --ink-faint: #71717a;
+  --ink-ghost: #3f3f46;
+
+  /* Floating HUD & popovers */
+  --hud-bg: rgba(17, 17, 17, 0.88);
+  --hud-border: rgba(255, 255, 255, 0.12);
+  --hud-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.06),
+    0 12px 32px rgba(0, 0, 0, 0.65);
+  --hud-btn-bg: #1c1c1f;
+  --hud-btn-hover: #27272a;
+  --hud-btn-active: #ededed;
+  --hud-btn-active-ink: #0a0a0a;
+
+  /* Lanes & waves */
+  --lane-card: #111111;
+  --lane-border: #262626;
+  --lane-body-hover: rgba(255, 255, 255, 0.05);
+  --band: #52525b;
+  --band-hot: #fafafa;
+  --tick: #fafafa;
+  --whisker: #71717a;
+  --unscored: #71717a;
+  --spread: rgba(255, 255, 255, 0.08);
+  --range: #71717a;
+  --grid-line: rgba(255, 255, 255, 0.07);
+  --grid-zero: rgba(255, 255, 255, 0.22);
+  --axis-ink: #71717a;
+  --skyline: #27272a;
+  --skyline-logged: #3f3f46;
+  --pip-pass: #71717a;
+  --pip-missing: #3f3f46;
+  --select: #ededed;
+
+  /* Budget wall */
+  --budget-wall: #a1a1aa;
+  --over-budget: rgba(251, 191, 36, 0.09);
+  --over-ink: #fbbf24;
+  --eval-marker: #3f3f46;
+
+  /* Semantic accents */
+  --frontier: #34d399;
+  --frontier-soft: rgba(52, 211, 153, 0.12);
+  --violation: #f87171;
+  --violation-soft: rgba(248, 113, 113, 0.12);
+  --holdout: #fbbf24;
+  --cut: #f472b6;
+  --cut-soft: rgba(244, 114, 182, 0.12);
+  --pin: #3b82f6;
+  --pin-soft: rgba(59, 130, 246, 0.15);
+  --steer: #3b82f6;
+
+  /* Agent-authored text */
+  --agent-voice: #a1a1aa;
+  --agent-voice-soft: #18181b;
+  --agent-rule: #27272a;
+  --agent-label: #71717a;
+  --chapter-ink: #d4d4d8;
+  --chapter-fresh: rgba(59, 130, 246, 0.18);
+
+  /* Structure, diffs, seams */
+  --seam: #52525b;
+  --seam-ink: #a1a1aa;
+  --fresh: rgba(52, 211, 153, 0.16);
+  --arc: #71717a;
+  --diff-add: rgba(16, 185, 129, 0.14);
+  --diff-del: rgba(239, 68, 68, 0.14);
+  --diff-hunk: #18181b;
+
+  /* Pair attribution */
+  --pair-win: #34d399;
+  --pair-tie: #3f3f46;
+  --pair-loss: #f87171;
+  --pair-card: #111111;
+  --pair-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.08),
+    0 16px 40px rgba(0, 0, 0, 0.70);
+
+  /* 2D Lens */
+  --lens-plot: #0a0a0a;
+  --lens-grid: rgba(255, 255, 255, 0.07);
+  --lens-grid-zero: rgba(255, 255, 255, 0.24);
+  --lens-point: rgba(237, 237, 237, 0.60);
+  --lens-point-edge: rgba(237, 237, 237, 0.85);
+  --lens-faint: #71717a;
+  --lens-trace: #34d399;
+  --lens-trace-soft: rgba(52, 211, 153, 0.12);
+
+  /* As-of scrub */
+  --asof-band: #ededed;
+  --asof-band-ink: #0a0a0a;
+  --asof-band-faint: #71717a;
+  --asof-after-opacity: 0.22;
+  --strata-ink: #34d399;
+}

@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+.DS_Store
+
+# Bench's store lives outside the repo, in BENCH_HOME (~/.bench by default).
+# This catches a run configured to keep it alongside the code instead.
+.bench/
+
+# Local planning notes
+.scratch/

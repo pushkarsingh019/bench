@@ -1,0 +1,54 @@
+#!/bin/sh
+# The `bench` command.
+#
+# `uv` is usually missing from the PATH of non-interactive shells and service
+# managers, and `uv run --directory` moves the process into Bench's own repo —
+# so this wrapper finds uv by absolute path and carries the caller's directory
+# across in BENCH_CWD, which is what `bench open` / `bench log` resolve the
+# slab and file paths against.
+
+set -e
+
+find_uv() {
+  if [ -n "$BENCH_UV" ]; then
+    echo "$BENCH_UV"
+    return
+  fi
+  for candidate in "$HOME/.local/bin/uv" /opt/homebrew/bin/uv /usr/local/bin/uv /usr/bin/uv; do
+    if [ -x "$candidate" ]; then
+      echo "$candidate"
+      return
+    fi
+  done
+  command -v uv 2>/dev/null || true
+}
+
+UV="$(find_uv)"
+# $0 may be a symlink, in which case its directory is not the project. The
+# generated launcher in ~/.local/bin passes BENCH_PROJECT for exactly this.
+SELF="$0"
+while [ -L "$SELF" ]; do
+  LINK="$(readlink "$SELF")"
+  case "$LINK" in
+    /*) SELF="$LINK" ;;
+    *)  SELF="$(dirname "$SELF")/$LINK" ;;
+  esac
+done
+PROJECT="${BENCH_PROJECT:-$(cd "$(dirname "$SELF")/.." && pwd)}"
+PYTHON="$PROJECT/.venv/bin/python"
+
+BENCH_CWD="${BENCH_CWD:-$PWD}"
+export BENCH_CWD
+
+# Prefer the interpreter uv already built.
+if [ -x "$PYTHON" ]; then
+  exec "$PYTHON" -m bench.cli "$@"
+fi
+
+if [ -z "$UV" ] || [ ! -x "$UV" ]; then
+  echo "bench: no environment at $PYTHON, and no uv to build one." >&2
+  echo "bench: run scripts/install.sh, or set BENCH_UV." >&2
+  exit 1
+fi
+
+exec "$UV" run --quiet --directory "$PROJECT" bench "$@"
