@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bench</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' rx='3' fill='%23171717'/><rect x='3' y='5' width='10' height='2' fill='%23ffffff'/><rect x='3' y='9' width='7' height='2' fill='%2310b981'/></svg>">
+<script>
+  /* Applied before first paint so the canvas never flashes the wrong theme. */
+  (function () {
+    var ok = ['day', 'night'], s = null;
+    try { s = new URLSearchParams(location.search).get('skin') || localStorage.getItem('bench.skin'); } catch (e) {}
+    document.documentElement.dataset.skin = ok.indexOf(s) >= 0 ? s : 'day';
+  })();
+</script>
+<link rel="stylesheet" href="/static/skins.css">
+<link rel="stylesheet" href="/static/bench.css">
+</head>
+<body>
+
+<!-- Quiet top-left slab identity badge (no buttons, no clutter). -->
+<header id="slab-badge" aria-label="Active slab">
+  <span id="slab-name" class="slab-name"></span>
+  <span id="multiplicity" class="multiplicity" title="best · evals k/N · steers · seal"></span>
+  <span id="budget-note" class="budget-note" hidden></span>
+</header>
+
+<!-- Full-bleed Desk-style pannable, zoomable spatial canvas. -->
+<main id="viewport" aria-label="Bench canvas">
+  <div id="surface">
+    <section id="slab" aria-label="Slab"></section>
+  </div>
+  <p id="empty" class="hint" hidden></p>
+</main>
+
+<!-- Coordinated secondary views, overlays, and progressive-disclosure panels. -->
+<section id="lens" hidden></section>
+<aside id="drawer" hidden></aside>
+<footer id="draft-tray" hidden></footer>
+
+<!-- Popover for secondary / advanced tools tucked off the main canvas. -->
+<section id="tools-panel" hidden aria-label="Tools">
+  <div class="tools-section">
+    <div class="tools-title">Inspect &amp; organize</div>
+    <div class="tools-row" id="tools-actions">
+      <div id="axis-controls"></div>
+      <button id="btn-tiers" class="hud-btn" type="button" title="Promote, reorder, merge or split Tiers">Tiers</button>
+    </div>
+  </div>
+  <div class="tools-section" id="tools-spine-wrap" hidden>
+    <div class="tools-title">Spine</div>
+    <div id="spine-summary" class="tools-meta"></div>
+    <div id="strata-summary" class="tools-strata"></div>
+  </div>
+  <div class="tools-section" id="tools-slices-wrap" hidden>
+    <div class="tools-title">Slices <span class="tools-hint">(hover to trace)</span></div>
+    <div id="slice-summary" class="slice-legend"></div>
+  </div>
+  <div class="tools-section" id="tools-probes-wrap" hidden>
+    <div class="tools-title">Probe coverage</div>
+    <div id="probe-summary" class="tools-meta"></div>
+  </div>
+  <div class="tools-shortcuts">
+    <span><kbd>z</kbd> waves/lanes</span>
+    <span><kbd>Tab</kbd> lens</span>
+    <span><kbd>0</kbd> home</span>
+    <span><kbd>f</kbd> fit</span>
+    <span><kbd>m</kbd> axes</span>
+    <span><kbd>n</kbd> strip</span>
+    <span><kbd>x</kbd> cut</span>
+    <span><kbd>p</kbd> pin</span>
+    <span><kbd>c</kbd> comment</span>
+  </div>
+</section>
+
+<!-- Single compact Desk-style floating HUD in the bottom-right corner. -->
+<div id="hud" role="toolbar" aria-label="Bench controls">
+  <span id="corner">
+    <span id="hud-live"></span>
+    <span id="hud-switcher"></span>
+  </span>
+  <span id="hud-zoom" class="hud-seg" role="group" aria-label="Detail level">
+    <button type="button" class="zoom-btn" data-zoom="overview" title="Wave summary columns (z)">waves</button>
+    <button type="button" class="zoom-btn" data-zoom="detail" title="Every lane (z)">lanes</button>
+  </span>
+  <span id="hud-views"></span>
+  <button id="btn-home" class="hud-btn" type="button" title="Home 100% (0)">home</button>
+  <button id="btn-fit" class="hud-btn" type="button" title="Fit slab (f)">fit</button>
+  <button id="btn-skin" class="hud-btn" type="button" title="Toggle day / night theme (s)">day</button>
+  <span id="zoom-readout" title="Canvas zoom">100%</span>
+  <button id="btn-tools" class="hud-btn" type="button" aria-expanded="false" title="Tools, slices &amp; shortcuts">···</button>
+</div>
+
+<!-- Load order: core -> api -> views -> viewport -> app. No build step. -->
+<script src="/static/core.js"></script>
+<script src="/static/api.js"></script>
+<script src="/static/geometry.js"></script>
+<script src="/static/lanes.js"></script>
+<script src="/static/waves.js"></script>
+<script src="/static/slab.js"></script>
+<script src="/static/hover.js"></script>
+<script src="/static/zoom.js"></script>
+<script src="/static/tiers.js"></script>
+<script src="/static/frontier.js"></script>
+<script src="/static/events.js"></script>
+<script src="/static/switcher.js"></script>
+<script src="/static/drawer.js"></script>
+<script src="/static/arcs.js"></script>
+<script src="/static/pair.js"></script>
+<script src="/static/lens.js"></script>
+<script src="/static/chapters.js"></script>
+<script src="/static/strata.js"></script>
+<script src="/static/asof.js"></script>
+<script src="/static/drafts.js"></script>
+<script src="/static/tray.js"></script>
+<script src="/static/verdicts.js"></script>
+<script src="/static/pins.js"></script>
+<script src="/static/comments.js"></script>
+<script src="/static/axis_sheet.js"></script>
+<script src="/static/probing.js"></script>
+<script src="/static/probes.js"></script>
+<script src="/static/machine.js"></script>
+<script src="/static/honesty.js"></script>
+<script src="/static/sense.js"></script>
+<script src="/static/viewport.js"></script>
+<script src="/static/app.js"></script>
+</body>
+</html>
